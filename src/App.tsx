@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { AppBar, Box, Button, CssBaseline, Tab, Tabs, Toolbar, Typography } from '@mui/material'
 import EmployeeTab from './EmployeeTab'
+import ManagerTab from './ManagerTab'
 import { useDemoData } from './useDemoData'
 
 type TabName = 'employee' | 'manager'
 
 const App = () => {
-  const { data, saveData, resetData } = useDemoData();
-  const [selectedTab, setSelectedTab] = useState<TabName>('employee');
+  const { data, saveData, resetData } = useDemoData()
+  const [selectedTab, setSelectedTab] = useState<TabName>('employee')
 
   return (
     <>
@@ -16,7 +17,7 @@ const App = () => {
       <AppBar position="static">
         <Toolbar>
           <Typography variant="h6" sx={{ flexGrow: 1 }}>
-            Siivousvuorot - demo
+            Siivousvuorot – demo
           </Typography>
           <Button color="inherit" onClick={resetData}>
             Palauta testidata
@@ -31,7 +32,7 @@ const App = () => {
 
       <Box sx={{ padding: 2 }}>
         {selectedTab === 'employee' && <EmployeeTab data={data} saveData={saveData} />}
-        {selectedTab === 'manager' && <Typography>Työnjohtajan näkymä tulee tähän.</Typography>}
+        {selectedTab === 'manager' && <ManagerTab data={data} />}
       </Box>
     </>
   )
