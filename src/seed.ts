@@ -1,5 +1,7 @@
 import type { DemoData, Employee, Shift, Site } from './types'
 
+export const simulatedEmployeeId = 'e1'
+
 const employees: Employee[] = [
   { id: 'e1', name: 'Aino Esimerkki', weeklyHours: 25 },
   { id: 'e2', name: 'Mikko Malli', weeklyHours: 20 },
@@ -27,19 +29,19 @@ const TUE = '2026-12-01'
 const WED = '2026-12-02'
 
 const recurringShifts = [
-  { employeeId: 'e1', siteId: 's1', dates: [MON, TUE, WED], start: '06:00', end: '09:00' },
+  { employeeId: 'e1', siteId: 's1', dates: [MON, WED], start: '06:00', end: '09:00' },
+  { employeeId: 'e1', siteId: 's7', dates: [TUE], start: '06:00', end: '09:00' },
   { employeeId: 'e2', siteId: 's2', dates: [MON, TUE, WED], start: '06:00', end: '09:00' },
-  //3 shifts * 3 hours = 9 hours for employee 3
   { employeeId: 'e3', siteId: 's3', dates: [MON, TUE, WED], start: '06:00', end: '09:00' },
   { employeeId: 'e4', siteId: 's4', dates: [MON, TUE, WED], start: '06:00', end: '09:00' },
   { employeeId: 'e5', siteId: 's5', dates: [MON, TUE, WED], start: '06:00', end: '09:00' },
 
-  { employeeId: 'e1', siteId: 's6', dates: [MON, WED], start: '10:00', end: '13:00' },
-  { employeeId: 'e1', siteId: 's7', dates: [TUE], start: '10:00', end: '13:00' },
+  // Päivävuorot
+  { employeeId: 'e1', siteId: 's6', dates: [MON, TUE, WED], start: '10:00', end: '13:00' },
   { employeeId: 'e2', siteId: 's8', dates: [MON, WED], start: '10:00', end: '12:00' },
   { employeeId: 'e2', siteId: 's9', dates: [TUE], start: '10:00', end: '12:00' },
 
-  //and 3 shifts * 2 hours for employee 3 so the weekly 15 hours is filled
+  // Iltavuorot
   { employeeId: 'e3', siteId: 's10', dates: [MON, TUE, WED], start: '16:00', end: '18:00' },
 ]
 
