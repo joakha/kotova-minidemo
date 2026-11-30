@@ -59,4 +59,6 @@ for (const recurringShift of recurringShifts) {
   }
 }
 
+shifts.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start))
+
 export const seedData: DemoData = { employees, sites, shifts }
