@@ -3,9 +3,9 @@ import type { DemoData, Employee, Shift, Site } from './types'
 export const simulatedEmployeeId = 'e1'
 
 const employees: Employee[] = [
+//primary test employee
   { id: 'e1', name: 'Aino Esimerkki', weeklyHours: 25 },
   { id: 'e2', name: 'Mikko Malli', weeklyHours: 20 },
-  //edge case employee
   { id: 'e3', name: 'Laura Testinen', weeklyHours: 15 },
   { id: 'e4', name: 'Jussi Demonen', weeklyHours: 15 },
   { id: 'e5', name: 'Sanna Kuvitelma', weeklyHours: 15 },
@@ -36,12 +36,10 @@ const recurringShifts = [
   { employeeId: 'e4', siteId: 's4', dates: [MON, TUE, WED], start: '06:00', end: '09:00' },
   { employeeId: 'e5', siteId: 's5', dates: [MON, TUE, WED], start: '06:00', end: '09:00' },
 
-  // Päivävuorot
   { employeeId: 'e1', siteId: 's6', dates: [MON, TUE, WED], start: '10:00', end: '13:00' },
   { employeeId: 'e2', siteId: 's8', dates: [MON, WED], start: '10:00', end: '12:00' },
   { employeeId: 'e2', siteId: 's9', dates: [TUE], start: '10:00', end: '12:00' },
 
-  // Iltavuorot
   { employeeId: 'e3', siteId: 's10', dates: [MON, TUE, WED], start: '16:00', end: '18:00' },
 ]
 
