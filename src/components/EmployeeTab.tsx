@@ -1,8 +1,8 @@
 import { Button, Typography } from '@mui/material'
 import { DataGrid, type GridColDef } from '@mui/x-data-grid'
-import { formatDate, statusLabels } from './format'
-import { simulatedEmployeeId } from './seed'
-import type { DemoData, Shift, ShiftStatus } from './types'
+import { formatDate, statusLabels } from '../lib/format'
+import { simulatedEmployeeId } from '../lib/seed'
+import type { DemoData, Shift, ShiftStatus } from '../lib/types'
 
 type EmployeeTabProps = {
   data: DemoData

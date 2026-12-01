@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Button, Chip, Typography } from '@mui/material'
 import { DataGrid, type GridColDef } from '@mui/x-data-grid'
-import { formatDate, statusLabels } from './format'
+import { formatDate, statusLabels } from '../lib/format'
 import SubstituteDialog from './SubstituteDialog'
-import type { DemoData, Shift, ShiftStatus } from './types'
+import type { DemoData, Shift, ShiftStatus } from '../lib/types'
 
 const statusColors: Record<ShiftStatus, 'default' | 'error' | 'success' | 'warning'> = {
   scheduled: 'default',

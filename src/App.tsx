@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { AppBar, Box, Button, CssBaseline, Tab, Tabs, Toolbar, Typography } from '@mui/material'
-import EmployeeTab from './EmployeeTab'
-import ManagerTab from './ManagerTab'
-import { useDemoData } from './useDemoData'
+import EmployeeTab from './components/EmployeeTab'
+import ManagerTab from './components/ManagerTab'
+import { useDemoData } from './hooks/useDemoData'
 
 type TabName = 'employee' | 'manager'
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { seedData } from './seed'
-import type { DemoData } from './types'
+import { seedData } from '../lib/seed'
+import type { DemoData } from '../lib/types'
 
 const STORAGE_KEY = 'minidemo-data';
 

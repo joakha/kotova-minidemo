@@ -1,6 +1,6 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material'
-import { formatDate } from './format'
-import type { DemoData, Shift } from './types'
+import { formatDate } from '../lib/format'
+import type { DemoData, Shift } from '../lib/types'
 
 type SubstituteDialogProps = {
   shift: Shift | null
