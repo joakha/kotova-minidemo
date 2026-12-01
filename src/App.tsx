@@ -32,7 +32,7 @@ const App = () => {
 
       <Box sx={{ padding: 2 }}>
         {selectedTab === 'employee' && <EmployeeTab data={data} saveData={saveData} />}
-        {selectedTab === 'manager' && <ManagerTab data={data} />}
+        {selectedTab === 'manager' && <ManagerTab data={data} saveData={saveData} />}
       </Box>
     </>
   )

@@ -15,9 +15,10 @@ const statusColors: Record<ShiftStatus, 'default' | 'error' | 'success' | 'warni
 
 type ManagerTabProps = {
   data: DemoData
+  saveData: (newData: DemoData) => void
 }
 
-const ManagerTab = ({ data }: ManagerTabProps) => {
+const ManagerTab = ({ data, saveData }: ManagerTabProps) => {
   const [selectedShift, setSelectedShift] = useState<Shift | null>(null)
 
   const getSiteName = (siteId: string) => {
@@ -52,6 +53,17 @@ const ManagerTab = ({ data }: ManagerTabProps) => {
       headerName: 'Työntekijä',
       width: 180,
       valueGetter: (employeeId: string) => getEmployeeName(employeeId),
+    },
+    {
+      field: 'substituteId',
+      headerName: 'Tuuraaja',
+      width: 180,
+      valueGetter: (substituteId: string | undefined) => {
+        if (substituteId === undefined) {
+          return ''
+        }
+        return getEmployeeName(substituteId)
+      },
     },
     {
       field: 'status',
@@ -93,7 +105,12 @@ const ManagerTab = ({ data }: ManagerTabProps) => {
 
       <DataGrid rows={data.shifts} columns={columns} autoHeight hideFooter />
 
-      <SubstituteDialog shift={selectedShift} data={data} onClose={() => setSelectedShift(null)} />
+      <SubstituteDialog
+        shift={selectedShift}
+        data={data}
+        saveData={saveData}
+        onClose={() => setSelectedShift(null)}
+      />
     </>
   )
 }
