@@ -5,7 +5,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import 'dayjs/locale/fi'
 import EmployeeTab from './components/EmployeeTab'
 import ManagerTab from './components/ManagerTab'
-import SubstitutionLog from './components/SubstitutionLog'
+import ShiftLog from './components/ShiftLog'
 import { useDemoData } from './hooks/useDemoData'
 
 type TabName = 'employee' | 'manager' | 'log'
@@ -32,13 +32,13 @@ const App = () => {
       <Tabs value={selectedTab} onChange={(_event, newTab) => setSelectedTab(newTab)}>
         <Tab label="Työntekijä" value="employee" />
         <Tab label="Työnjohtaja" value="manager" />
-        <Tab label="Tuurausloki" value="log" />
+        <Tab label="Loki" value="log" />
       </Tabs>
 
       <Box sx={{ padding: 2 }}>
         {selectedTab === 'employee' && <EmployeeTab data={data} saveData={saveData} />}
         {selectedTab === 'manager' && <ManagerTab data={data} saveData={saveData} />}
-        {selectedTab === 'log' && <SubstitutionLog data={data} />}
+        {selectedTab === 'log' && <ShiftLog data={data} />}
       </Box>
     </LocalizationProvider>
   )

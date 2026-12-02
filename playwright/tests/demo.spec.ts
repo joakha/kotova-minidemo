@@ -33,6 +33,10 @@ const findCandidate = (dialog: Locator, employeeName: string) => {
   return dialog.getByRole('listitem').filter({ hasText: employeeName })
 }
 
+const findLogEntry = (page: Page, siteName: string) => {
+  return page.getByRole('listitem').filter({ hasText: siteName })
+}
+
 const coverShift = async (page: Page, date: string, siteName: string, substituteName: string) => {
   await markAbsent(page, date, siteName)
   const dialog = await openSubstituteDialog(page, date, siteName)
@@ -118,17 +122,17 @@ test.describe('Tuuraaja löytyy', () => {
     await expect(findCandidate(dialog, 'Jussi Demonen')).toContainText('Viikkotunteja jäljellä 3 h')
   })
 
-  test('tuuraus kirjautuu tuurauslokiin', async ({ page }) => {
-    await openTab(page, 'Tuurausloki')
-    await expect(page.getByText('Ei tuurauksia vielä.')).toBeVisible()
+  test('tuuraus kirjautuu lokiin', async ({ page }) => {
+    await openTab(page, 'Loki')
+    await expect(page.getByText('Ei kirjauksia vielä.')).toBeVisible()
 
     await coverShift(page, MON, DAY_SHIFT, 'Jussi Demonen')
-    await openTab(page, 'Tuurausloki')
+    await openTab(page, 'Loki')
 
-    const logEntry = page.getByRole('listitem').filter({ hasText: DAY_SHIFT })
+    const logEntry = findLogEntry(page, DAY_SHIFT)
     await expect(logEntry).toContainText(MON)
-    await expect(logEntry).toContainText('Aino Esimerkki → Jussi Demonen')
-    await expect(page.getByText('Ei tuurauksia vielä.')).toHaveCount(0)
+    await expect(logEntry).toContainText('Tuurattu: Aino Esimerkki → Jussi Demonen')
+    await expect(page.getByText('Ei kirjauksia vielä.')).toHaveCount(0)
   })
 })
 
@@ -176,6 +180,10 @@ test.describe('Poikkeus: sopivaa tuuraajaa ei löydy', () => {
     await postponeButton.click()
 
     await expect(findShiftRow(page, 'pe 4.12.', MORNING_LOW_PRIORITY)).toContainText('Siirretty')
+    await openTab(page, 'Loki')
+    const logEntry = findLogEntry(page, MORNING_LOW_PRIORITY)
+    await expect(logEntry).toContainText(TUE)
+    await expect(logEntry).toContainText('Siirretty päivälle pe 4.12., poissa: Aino Esimerkki')
   })
 
   test('matalan prioriteetin kohteesta voi myös ilmoittaa asiakkaalle', async ({ page }) => {
@@ -185,6 +193,8 @@ test.describe('Poikkeus: sopivaa tuuraajaa ei löydy', () => {
     await dialog.getByRole('button', { name: 'Merkitse asiakkaalle ilmoitettavaksi' }).click()
 
     await expect(findShiftRow(page, TUE, MORNING_LOW_PRIORITY)).toContainText('Ilmoitettava asiakkaalle')
+    await openTab(page, 'Loki')
+    await expect(findLogEntry(page, MORNING_LOW_PRIORITY)).toContainText('Ilmoitettava asiakkaalle, poissa: Aino Esimerkki')
   })
 
   test('loppuneet tunnit ja puuttuva lupa estävät tuuraamisen', async ({ page }) => {
