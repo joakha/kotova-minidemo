@@ -1,5 +1,7 @@
 # Tuuraajahaku – minidemo
 
+https://joakha.github.io/kotova-minidemo/
+
 Minidemo, joka auttaa työnjohtoa löytämään tuuraajan, kun työntekijä ilmoittaa poissaolosta.
 
 ## Ongelma
