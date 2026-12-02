@@ -1,24 +1,12 @@
 # Tuuraajahaku – minidemo
 
+https://joakha.github.io/kotova-minidemo/
+
 Minidemo, joka auttaa työnjohtoa löytämään tuuraajan, kun työntekijä ilmoittaa poissaolosta.
 
 ## Ongelma
 
 Tuuraajaa etsiessä pitäisi tietää kenellä on päällekkäisiä vuoroja, kenen viikkotunnit ovat jo täynnä ja kenellä on kohteeseen tarvittavat luvat.
-
-## Demon kulku/ohjeet
-
-Demossa on yksi työnkulku ja siihen liittyvä poikkeustilanne:
-
-1. **Työntekijä merkitsee poissaolon.** Työntekijän välilehdellä näkyvät ennalta valitun työntekijän vuorot, ja hän voi merkitä itsensä poissaolevaksi yksittäiseen vuoroon.
-2. **Työnjohtaja näkee poissaolon.** Työnjohtajan välilehdellä näkyvät kaikki vuorot, ja poissaolovuorot erottuvat punaisina.
-3. **Järjestelmä ehdottaa tuuraajaa.** Työnjohtaja avaa vuorolle tuuraajahaun. Kaikki muut työntekijät näytetään, ja sopivista eniten viikkotunteja jäljellä oleva ehdotetaan ensimmäisenä. Jos työntekijä ei kelpaa, peruste näkyy hänen kohdallaan:
-   - päällekkäinen vuoro toisessa kohteessa
-   - puuttuva lupa (esim. kulkulupa tai hygieniapassi)
-   - viikkotunnit eivät riitä
-4. **Poikkeus: sopivaa tuuraajaa ei löydy.** Työnjohtajalle näytetään vaihtoehdot:
-   - matalan prioriteetin kohteen voi siirtää toiselle päivälle
-   - kaikista kohteista voi merkitä, että asiakkaalle pitää ilmoittaa
 
 ## Käynnistys
 
@@ -37,7 +25,7 @@ docker run --rm -p 5173:80 minidemo
 
 Demo aukeaa osoitteessa http://localhost:5173.
 
-### Vaihtoehto 2: Lokaalisti
+### Vaihtoehto 2: Paikallisesti
 
 Node.js (https://nodejs.org/en) täytyy olla asennettuna.
 
@@ -49,6 +37,20 @@ npm run dev
 ```
 
 Demo aukeaa osoitteessa http://localhost:5173/kotova-minidemo/.
+
+## Demon kulku/ohjeet
+
+Demossa on yksi työnkulku ja siihen liittyvä poikkeustilanne:
+
+1. **Työntekijä merkitsee poissaolon.** Työntekijän välilehdellä näkyvät ennalta valitun työntekijän vuorot, ja hän voi merkitä itsensä poissaolevaksi yksittäiseen vuoroon.
+2. **Työnjohtaja näkee poissaolon.** Työnjohtajan välilehdellä näkyvät kaikki vuorot, ja poissaolovuorot erottuvat punaisina.
+3. **Järjestelmä ehdottaa tuuraajaa.** Työnjohtaja avaa vuorolle tuuraajahaun. Kaikki muut työntekijät näytetään, ja sopivista eniten viikkotunteja jäljellä oleva ehdotetaan ensimmäisenä. Jos työntekijä ei kelpaa, peruste näkyy hänen kohdallaan:
+   - päällekkäinen vuoro toisessa kohteessa
+   - puuttuva lupa (esim. kulkulupa tai hygieniapassi)
+   - viikkotunnit eivät riitä
+4. **Poikkeus: sopivaa tuuraajaa ei löydy.** Työnjohtajalle näytetään vaihtoehdot:
+   - matalan prioriteetin kohteen voi siirtää toiselle päivälle
+   - kaikista kohteista voi merkitä, että asiakkaalle pitää ilmoittaa
 
 Yläpalkin **Palauta testidata** -nappi palauttaa alkutilan.
 
@@ -89,5 +91,5 @@ Demon CI-putki (`.github/workflows/ci.yaml`) rakentaa sovelluksen, käynnistää
 
 Kyseessä on minidemo, joten laajennettavaa olisi paljon. Lähtisin seuraavaksi laajentamaan toimintaa esimerkiksi seuraavien osalta:
 
-- **Kiinteä viikko.** Testidata kattaa vain kolme päivää (30.11.–2.12.2026), ja viikkotunnit lasketaan koko datasta. Oikeassa käytössä tunnit pitäisi laskea viikoittain.
+- Viikkotunnit lasketaan rajoitetusta, kiinteästä datasta. Oikeassa käytössä tunnit pitäisi laskea viikoittain.
 - **Peruminen ja muokkaus puuttuvat.** Poissaoloa ei voi perua, eikä valittua tuuraajaa voi vaihtaa.
