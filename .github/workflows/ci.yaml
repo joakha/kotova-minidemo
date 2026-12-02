@@ -32,8 +32,14 @@ jobs:
       - name: Wait for app to start
         run: timeout 30 bash -c 'until curl --silent http://localhost:5173 > /dev/null; do sleep 1; done'
 
+      - name: Install Playwright dependencies
+        working-directory: playwright
+        run: npm ci
+
       - name: Install Playwright browser
+        working-directory: playwright
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
+        working-directory: playwright
         run: npx playwright test
