@@ -67,6 +67,19 @@ const evaluateCandidate = (employee: Employee, shift: Shift, data: DemoData): Ca
     }
   }
 
+  const shiftSite = data.sites.find((site) => site.id === shift.siteId)
+  const requiredPermits = shiftSite?.requiredPermits ?? []
+  const missingPermits = requiredPermits.filter((permit) => !employee.permits.includes(permit))
+
+  if (missingPermits.length > 0) {
+    return {
+      employee,
+      isSuitable: false,
+      reason: `Puuttuva lupa: ${missingPermits.join(', ')}`,
+      remainingHours,
+    }
+  }
+
   if (remainingHours < getShiftHours(shift)) {
     return {
       employee,

@@ -35,6 +35,7 @@ const SubstituteDialog = ({ shift, data, saveData, onClose }: SubstituteDialogPr
 
   const hasSuitableCandidate = candidates.some((candidate) => candidate.isSuitable)
   const isLowPriority = site?.priority === 'low'
+  const requiredPermits = site?.requiredPermits ?? []
 
   const saveShift = (updatedShift: Shift) => {
     const updatedShifts = data.shifts.map((otherShift) => {
@@ -74,6 +75,7 @@ const SubstituteDialog = ({ shift, data, saveData, onClose }: SubstituteDialogPr
           {formatDate(shift.date)} klo {shift.start}–{shift.end}
         </Typography>
         <Typography>Prioriteetti: {isLowPriority ? 'matala' : 'korkea'}</Typography>
+        {requiredPermits.length > 0 && <Typography>Vaaditut luvat: {requiredPermits.join(', ')}</Typography>}
         <Typography>Poissa: {absentEmployee?.name}</Typography>
 
         <List>

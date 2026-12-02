@@ -1,15 +1,19 @@
 export type Priority = 'high' | 'low'
 
+export type Permit = 'Kulkulupa' | 'Hygieniapassi'
+
 export interface Employee {
   id: string
   name: string
   weeklyHours: number
+  permits: Permit[]
 }
 
 export interface Site {
   id: string
   name: string
   priority: Priority
+  requiredPermits: Permit[]
 }
 
 export type ShiftStatus =

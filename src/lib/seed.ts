@@ -3,25 +3,24 @@ import type { DemoData, Employee, Shift, Site } from './types'
 export const simulatedEmployeeId = 'e1'
 
 const employees: Employee[] = [
-//primary test employee
-  { id: 'e1', name: 'Aino Esimerkki', weeklyHours: 25 },
-  { id: 'e2', name: 'Mikko Malli', weeklyHours: 20 },
-  { id: 'e3', name: 'Laura Testinen', weeklyHours: 15 },
-  { id: 'e4', name: 'Jussi Demonen', weeklyHours: 15 },
-  { id: 'e5', name: 'Sanna Kuvitelma', weeklyHours: 15 },
+  { id: 'e1', name: 'Aino Esimerkki', weeklyHours: 25, permits: ['Kulkulupa'] },
+  { id: 'e2', name: 'Mikko Malli', weeklyHours: 20, permits: ['Kulkulupa'] },
+  { id: 'e3', name: 'Laura Testinen', weeklyHours: 15, permits: ['Kulkulupa', 'Hygieniapassi'] },
+  { id: 'e4', name: 'Jussi Demonen', weeklyHours: 15, permits: ['Kulkulupa', 'Hygieniapassi'] },
+  { id: 'e5', name: 'Sanna Kuvitelma', weeklyHours: 15, permits: [] },
 ]
 
 const sites: Site[] = [
-  { id: 's1', name: 'Toimisto Kivikatu 3', priority: 'high' },
-  { id: 's2', name: 'Hammaslääkäriasema Koivukuja 5', priority: 'high' },
-  { id: 's3', name: 'Kuntosali Tehdaskatu 8', priority: 'low' },
-  { id: 's4', name: 'Päiväkoti Esimerkki', priority: 'high' },
-  { id: 's5', name: 'Myymälä Torikatu 2', priority: 'low' },
-  { id: 's6', name: 'Porraskäytävä As Oy Esimerkki', priority: 'low' },
-  { id: 's7', name: 'Porraskäytävä As Oy Koivula', priority: 'low' },
-  { id: 's8', name: 'Toimisto Asemakatu 7', priority: 'high' },
-  { id: 's9', name: 'Neuvola Kirkkotie 9', priority: 'high' },
-  { id: 's10', name: 'Koulu Esimerkkilä', priority: 'high' },
+  { id: 's1', name: 'Toimisto Kivikatu 3', priority: 'high', requiredPermits: ['Kulkulupa'] },
+  { id: 's2', name: 'Hammaslääkäriasema Koivukuja 5', priority: 'high', requiredPermits: [] },
+  { id: 's3', name: 'Kuntosali Tehdaskatu 8', priority: 'low', requiredPermits: [] },
+  { id: 's4', name: 'Päiväkoti Esimerkki', priority: 'high', requiredPermits: ['Hygieniapassi'] },
+  { id: 's5', name: 'Myymälä Torikatu 2', priority: 'low', requiredPermits: [] },
+  { id: 's6', name: 'Porraskäytävä As Oy Esimerkki', priority: 'low', requiredPermits: ['Kulkulupa'] },
+  { id: 's7', name: 'Porraskäytävä As Oy Koivula', priority: 'low', requiredPermits: [] },
+  { id: 's8', name: 'Toimisto Asemakatu 7', priority: 'high', requiredPermits: [] },
+  { id: 's9', name: 'Neuvola Kirkkotie 9', priority: 'high', requiredPermits: [] },
+  { id: 's10', name: 'Koulu Esimerkkilä', priority: 'high', requiredPermits: ['Hygieniapassi'] },
 ]
 
 const MON = '2026-11-30'
