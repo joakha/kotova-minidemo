@@ -8,20 +8,6 @@ Minidemo, joka auttaa työnjohtoa löytämään tuuraajan, kun työntekijä ilmo
 
 Tuuraajaa etsiessä pitäisi tietää kenellä on päällekkäisiä vuoroja, kenen viikkotunnit ovat jo täynnä ja kenellä on kohteeseen tarvittavat luvat.
 
-## Demon kulku/ohjeet
-
-Demossa on yksi työnkulku ja siihen liittyvä poikkeustilanne:
-
-1. **Työntekijä merkitsee poissaolon.** Työntekijän välilehdellä näkyvät ennalta valitun työntekijän vuorot, ja hän voi merkitä itsensä poissaolevaksi yksittäiseen vuoroon.
-2. **Työnjohtaja näkee poissaolon.** Työnjohtajan välilehdellä näkyvät kaikki vuorot, ja poissaolovuorot erottuvat punaisina.
-3. **Järjestelmä ehdottaa tuuraajaa.** Työnjohtaja avaa vuorolle tuuraajahaun. Kaikki muut työntekijät näytetään, ja sopivista eniten viikkotunteja jäljellä oleva ehdotetaan ensimmäisenä. Jos työntekijä ei kelpaa, peruste näkyy hänen kohdallaan:
-   - päällekkäinen vuoro toisessa kohteessa
-   - puuttuva lupa (esim. kulkulupa tai hygieniapassi)
-   - viikkotunnit eivät riitä
-4. **Poikkeus: sopivaa tuuraajaa ei löydy.** Työnjohtajalle näytetään vaihtoehdot:
-   - matalan prioriteetin kohteen voi siirtää toiselle päivälle
-   - kaikista kohteista voi merkitä, että asiakkaalle pitää ilmoittaa
-
 ## Käynnistys
 
 Demon voi käynnistää joko Dockerilla tai ajamalla sen paikallisesti.
@@ -51,6 +37,20 @@ npm run dev
 ```
 
 Demo aukeaa osoitteessa http://localhost:5173/kotova-minidemo/.
+
+## Demon kulku/ohjeet
+
+Demossa on yksi työnkulku ja siihen liittyvä poikkeustilanne:
+
+1. **Työntekijä merkitsee poissaolon.** Työntekijän välilehdellä näkyvät ennalta valitun työntekijän vuorot, ja hän voi merkitä itsensä poissaolevaksi yksittäiseen vuoroon.
+2. **Työnjohtaja näkee poissaolon.** Työnjohtajan välilehdellä näkyvät kaikki vuorot, ja poissaolovuorot erottuvat punaisina.
+3. **Järjestelmä ehdottaa tuuraajaa.** Työnjohtaja avaa vuorolle tuuraajahaun. Kaikki muut työntekijät näytetään, ja sopivista eniten viikkotunteja jäljellä oleva ehdotetaan ensimmäisenä. Jos työntekijä ei kelpaa, peruste näkyy hänen kohdallaan:
+   - päällekkäinen vuoro toisessa kohteessa
+   - puuttuva lupa (esim. kulkulupa tai hygieniapassi)
+   - viikkotunnit eivät riitä
+4. **Poikkeus: sopivaa tuuraajaa ei löydy.** Työnjohtajalle näytetään vaihtoehdot:
+   - matalan prioriteetin kohteen voi siirtää toiselle päivälle
+   - kaikista kohteista voi merkitä, että asiakkaalle pitää ilmoittaa
 
 Yläpalkin **Palauta testidata** -nappi palauttaa alkutilan.
 
