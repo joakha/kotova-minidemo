@@ -20,7 +20,7 @@ const App = () => {
       <AppBar position="static">
         <Toolbar>
           <Typography variant="h6" sx={{ flexGrow: 1 }}>
-            Siivousvuorot – demo
+            Siivousvuorot - demo
           </Typography>
           <Button color="inherit" onClick={resetData}>
             Palauta testidata
