@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import {
+  Alert,
   Button,
   Chip,
   Dialog,
@@ -8,38 +10,58 @@ import {
   List,
   ListItem,
   ListItemText,
+  Stack,
   Typography,
 } from '@mui/material'
+import { DatePicker } from '@mui/x-date-pickers/DatePicker'
+import dayjs, { type Dayjs } from 'dayjs'
 import { formatDate } from '../lib/format'
 import { getCandidates } from '../lib/substitutes'
 import type { DemoData, Shift } from '../lib/types'
 
 type SubstituteDialogProps = {
-  shift: Shift | null
+  shift: Shift
   data: DemoData
   saveData: (newData: DemoData) => void
   onClose: () => void
 }
 
 const SubstituteDialog = ({ shift, data, saveData, onClose }: SubstituteDialogProps) => {
-  if (shift === null) {
-    return null
-  }
+  const [newDate, setNewDate] = useState<Dayjs | null>(null)
 
   const site = data.sites.find((site) => site.id === shift.siteId)
   const absentEmployee = data.employees.find((employee) => employee.id === shift.employeeId)
   const candidates = getCandidates(shift, data)
 
-  const assignSubstitute = (substituteId: string) => {
-    const updatedShifts = data.shifts.map((otherShift): Shift => {
-      if (otherShift.id === shift.id) {
-        return { ...otherShift, status: 'covered', substituteId: substituteId }
+  const hasSuitableCandidate = candidates.some((candidate) => candidate.isSuitable)
+  const isLowPriority = site?.priority === 'low'
+
+  const saveShift = (updatedShift: Shift) => {
+    const updatedShifts = data.shifts.map((otherShift) => {
+      if (otherShift.id === updatedShift.id) {
+        return updatedShift
       }
       return otherShift
     })
 
     saveData({ ...data, shifts: updatedShifts })
     onClose()
+  }
+
+  const assignSubstitute = (substituteId: string) => {
+    saveShift({ ...shift, status: 'covered', substituteId: substituteId })
+  }
+
+  const postponeShift = () => {
+    if (newDate === null) {
+      return
+    }
+
+    saveShift({ ...shift, status: 'postponed', date: newDate.format('YYYY-MM-DD') })
+  }
+
+  const markNotifyClient = () => {
+    saveShift({ ...shift, status: 'notifyClient' })
   }
 
   return (
@@ -51,6 +73,7 @@ const SubstituteDialog = ({ shift, data, saveData, onClose }: SubstituteDialogPr
         <Typography>
           {formatDate(shift.date)} klo {shift.start}–{shift.end}
         </Typography>
+        <Typography>Prioriteetti: {isLowPriority ? 'matala' : 'korkea'}</Typography>
         <Typography>Poissa: {absentEmployee?.name}</Typography>
 
         <List>
@@ -90,6 +113,36 @@ const SubstituteDialog = ({ shift, data, saveData, onClose }: SubstituteDialogPr
             )
           })}
         </List>
+
+        {!hasSuitableCandidate && (
+          <Stack spacing={2} sx={{ marginTop: 2 }}>
+            <Alert severity="warning">Sopivaa tuuraajaa ei löytynyt. Valitse, miten vuoron kanssa toimitaan.</Alert>
+
+            {isLowPriority && (
+              <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+                <DatePicker
+                  label="Uusi päivä"
+                  value={newDate}
+                  onChange={(date) => setNewDate(date)}
+                  minDate={dayjs(shift.date).add(1, 'day')}
+                />
+                <Button variant="contained" disabled={newDate === null} onClick={postponeShift}>
+                  Siirrä toiselle päivälle
+                </Button>
+              </Stack>
+            )}
+
+            {!isLowPriority && (
+              <Typography variant="body2">
+                Korkean prioriteetin kohteen siivousta ei voi siirtää toiselle päivälle.
+              </Typography>
+            )}
+
+            <Button variant="outlined" color="warning" onClick={markNotifyClient}>
+              Merkitse asiakkaalle ilmoitettavaksi
+            </Button>
+          </Stack>
+        )}
       </DialogContent>
 
       <DialogActions>

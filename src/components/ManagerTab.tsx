@@ -40,7 +40,7 @@ const ManagerTab = ({ data, saveData }: ManagerTabProps) => {
       field: 'time',
       headerName: 'Aika',
       width: 130,
-      valueGetter: (_value, shift) => `${shift.start}–${shift.end}`,
+      valueGetter: (_value, shift) => `${shift.start}-${shift.end}`,
     },
     {
       field: 'siteId',
@@ -105,12 +105,14 @@ const ManagerTab = ({ data, saveData }: ManagerTabProps) => {
 
       <DataGrid rows={data.shifts} columns={columns} autoHeight hideFooter />
 
-      <SubstituteDialog
-        shift={selectedShift}
-        data={data}
-        saveData={saveData}
-        onClose={() => setSelectedShift(null)}
-      />
+      {selectedShift !== null && (
+        <SubstituteDialog
+          shift={selectedShift}
+          data={data}
+          saveData={saveData}
+          onClose={() => setSelectedShift(null)}
+        />
+      )}
     </>
   )
 }

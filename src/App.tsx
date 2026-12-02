@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { AppBar, Box, Button, CssBaseline, Tab, Tabs, Toolbar, Typography } from '@mui/material'
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
+import 'dayjs/locale/fi'
 import EmployeeTab from './components/EmployeeTab'
 import ManagerTab from './components/ManagerTab'
 import { useDemoData } from './hooks/useDemoData'
@@ -11,7 +14,7 @@ const App = () => {
   const [selectedTab, setSelectedTab] = useState<TabName>('employee')
 
   return (
-    <>
+    <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="fi">
       <CssBaseline />
 
       <AppBar position="static">
@@ -34,7 +37,7 @@ const App = () => {
         {selectedTab === 'employee' && <EmployeeTab data={data} saveData={saveData} />}
         {selectedTab === 'manager' && <ManagerTab data={data} saveData={saveData} />}
       </Box>
-    </>
+    </LocalizationProvider>
   )
 }
 
