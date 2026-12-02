@@ -89,5 +89,5 @@ Demon CI-putki (`.github/workflows/ci.yaml`) rakentaa sovelluksen, käynnistää
 
 Kyseessä on minidemo, joten laajennettavaa olisi paljon. Lähtisin seuraavaksi laajentamaan toimintaa esimerkiksi seuraavien osalta:
 
-- **Kiinteä viikko.** Testidata kattaa vain kolme päivää (30.11.–2.12.2026), ja viikkotunnit lasketaan koko datasta. Oikeassa käytössä tunnit pitäisi laskea viikoittain.
+- Viikkotunnit lasketaan rajoitetusta, kiinteästä datasta. Oikeassa käytössä tunnit pitäisi laskea viikoittain.
 - **Peruminen ja muokkaus puuttuvat.** Poissaoloa ei voi perua, eikä valittua tuuraajaa voi vaihtaa.
