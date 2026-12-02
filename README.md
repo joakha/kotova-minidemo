@@ -22,10 +22,29 @@ Demossa on yksi työnkulku ja siihen liittyvä poikkeustilanne:
 
 ## Käynnistys
 
+Demon voi käynnistää joko Dockerilla tai ajamalla sen paikallisesti.
+
+### Vaihtoehto 1: Docker
+
+Docker (https://www.docker.com/) täytyy olla asennettuna.
+
+```bash
+docker build -t minidemo .
+docker run --rm -p 5173:80 minidemo
+```
+
+Demo aukeaa osoitteessa http://localhost:5173.
+
+### Vaihtoehto 2: Lokaalisti
+
+Node.js (https://nodejs.org/en) täytyy olla asennettuna.
+
 ```bash
 npm install
 npm run dev
 ```
+
+Demo aukeaa osoitteessa http://localhost:5173/kotova-minidemo/.
 
 Yläpalkin **Palauta testidata** -nappi palauttaa alkutilan.
 
@@ -49,7 +68,9 @@ Testit kattavat esimerkiksi seuraavat tilanteet:
 - tuuraajan jäljellä olevien tuntien väheneminen
 - tunnit loppuneet ja lupa puuttuu, joten tuuraajaa ei löydy
 
-Testien ajaminen paikallisesti, kun sovellus on käynnissä (`npm run dev`):
+Testien ajaminen paikallisesti, kun sovellus on käynnissä:
+
+Node.js (https://nodejs.org/en) täytyy olla asennettuna.
 
 ```bash
 cd playwright
@@ -62,8 +83,7 @@ Demon CI-putki (`.github/workflows/ci.yaml`) rakentaa sovelluksen, käynnistää
 
 ## Keskeneräistä ja rajoituksia
 
-Kyseessä on minidemo, joten laajennettavaa olisi paljon. Lähtisin seuraavaksi laajentamaan toimintaa seuraavion asioiden osalta:
+Kyseessä on minidemo, joten laajennettavaa olisi paljon. Lähtisin seuraavaksi laajentamaan toimintaa esimerkiksi seuraavien osalta:
 
 - **Kiinteä viikko.** Testidata kattaa vain kolme päivää (30.11.–2.12.2026), ja viikkotunnit lasketaan koko datasta. Oikeassa käytössä tunnit pitäisi laskea viikoittain.
 - **Siirretyn vuoron tekijä.** Kun vuoro siirretään toiselle päivälle, demo ei tarkista, kuka sen tekee uutena päivänä. Siirretty vuoro jää lisäksi listassa alkuperäiselle paikalleen, kunnes lista lajitellaan päivän mukaan.
-- **Asiakkaalle ilmoittaminen** on pelkkä merkintä. Viestiä ei lähetetä.
