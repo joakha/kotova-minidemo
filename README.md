@@ -1,6 +1,6 @@
 # Tuuraajahaku – minidemo
 
-Demo, joka auttaa työnjohtoa löytämään tuuraajan, kun työntekijä ilmoittaa poissaolosta.
+Minidemo, joka auttaa työnjohtoa löytämään tuuraajan, kun työntekijä ilmoittaa poissaolosta.
 
 ## Ongelma
 
@@ -29,6 +29,8 @@ Demon voi käynnistää joko Dockerilla tai ajamalla sen paikallisesti.
 Docker (https://www.docker.com/) täytyy olla asennettuna.
 
 ```bash
+git clone https://github.com/joakha/kotova-minidemo.git
+cd kotova-minidemo
 docker build -t minidemo .
 docker run --rm -p 5173:80 minidemo
 ```
@@ -40,6 +42,8 @@ Demo aukeaa osoitteessa http://localhost:5173.
 Node.js (https://nodejs.org/en) täytyy olla asennettuna.
 
 ```bash
+git clone https://github.com/joakha/kotova-minidemo.git
+cd kotova-minidemo
 npm install
 npm run dev
 ```
@@ -86,4 +90,4 @@ Demon CI-putki (`.github/workflows/ci.yaml`) rakentaa sovelluksen, käynnistää
 Kyseessä on minidemo, joten laajennettavaa olisi paljon. Lähtisin seuraavaksi laajentamaan toimintaa esimerkiksi seuraavien osalta:
 
 - **Kiinteä viikko.** Testidata kattaa vain kolme päivää (30.11.–2.12.2026), ja viikkotunnit lasketaan koko datasta. Oikeassa käytössä tunnit pitäisi laskea viikoittain.
-- **Siirretyn vuoron tekijä.** Kun vuoro siirretään toiselle päivälle, demo ei tarkista, kuka sen tekee uutena päivänä. Siirretty vuoro jää lisäksi listassa alkuperäiselle paikalleen, kunnes lista lajitellaan päivän mukaan.
+- **Peruminen ja muokkaus puuttuvat.** Poissaoloa ei voi perua, eikä valittua tuuraajaa voi vaihtaa.
