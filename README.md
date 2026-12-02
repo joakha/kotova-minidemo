@@ -25,7 +25,7 @@ docker run --rm -p 5173:80 minidemo
 
 Demo aukeaa osoitteessa http://localhost:5173.
 
-### Vaihtoehto 2: Lokaalisti
+### Vaihtoehto 2: Paikallisesti
 
 Node.js (https://nodejs.org/en) täytyy olla asennettuna.
 
