@@ -1,75 +1,69 @@
-# React + TypeScript + Vite
+# Tuuraajahaku – minidemo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Demo, joka auttaa työnjohtoa löytämään tuuraajan, kun työntekijä ilmoittaa poissaolosta.
 
-Currently, two official plugins are available:
+## Ongelma
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Tuuraajaa etsiessä pitäisi tietää kenellä on päällekkäisiä vuoroja, kenen viikkotunnit ovat jo täynnä ja kenellä on kohteeseen tarvittavat luvat.
 
-## React Compiler
+## Demon kulku/ohjeet
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Demossa on yksi työnkulku ja siihen liittyvä poikkeustilanne:
 
-## Expanding the ESLint configuration
+1. **Työntekijä merkitsee poissaolon.** Työntekijän välilehdellä näkyvät ennalta valitun työntekijän vuorot, ja hän voi merkitä itsensä poissaolevaksi yksittäiseen vuoroon.
+2. **Työnjohtaja näkee poissaolon.** Työnjohtajan välilehdellä näkyvät kaikki vuorot, ja poissaolovuorot erottuvat punaisina.
+3. **Järjestelmä ehdottaa tuuraajaa.** Työnjohtaja avaa vuorolle tuuraajahaun. Kaikki muut työntekijät näytetään, ja sopivista eniten viikkotunteja jäljellä oleva ehdotetaan ensimmäisenä. Jos työntekijä ei kelpaa, peruste näkyy hänen kohdallaan:
+   - päällekkäinen vuoro toisessa kohteessa
+   - puuttuva lupa (esim. kulkulupa tai hygieniapassi)
+   - viikkotunnit eivät riitä
+4. **Poikkeus: sopivaa tuuraajaa ei löydy.** Työnjohtajalle näytetään vaihtoehdot:
+   - matalan prioriteetin kohteen voi siirtää toiselle päivälle
+   - kaikista kohteista voi merkitä, että asiakkaalle pitää ilmoittaa
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Käynnistys
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Yläpalkin **Palauta testidata** -nappi palauttaa alkutilan.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Valintoja
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Demo piti tehdä hyvin rajallisessa ajassa, joten valinnoissa painotettiin sitä, että yksi työnkulku toimii kokonaan ja on helppo kokeilla. Laajuus ja joustavuus olivat pienemmellä tärkeysjärjestyksellä.
 
+- **Rajattu laajuus.** Demossa ei ole vuorojen lisäämistä tai poistamista. Data on selaimen localStoragessa.
+- **Yksi simuloitu työntekijä.**
+- **Tuuraajalogiikka on erillään käyttöliittymästä.** Tuuraajan sopivuuden arviointi on omassa tiedostossaan (`src/substitutes.ts`).
+
+## Testaus
+
+Testaus on toteutettu Playwright-kirjastolla. Testit käyttävät sovellusta samaan tapaan kuin käyttäjä.
+
+Käyttöliittymätestaukseen päädyttiin demon luomisen rajoitetun aikataulun takia. Näin sovelluksen toiminta tuli testattua laaja-alaisesti pienellä määrällä testejä.
+
+Testit kattavat esimerkiksi seuraavat tilanteet:
+
+- tuuraajan ehdotus ja kaikki kolme hylkäysperustetta
+- tuuraajan jäljellä olevien tuntien väheneminen
+- tunnit loppuneet ja lupa puuttuu, joten tuuraajaa ei löydy
+
+Testien ajaminen paikallisesti, kun sovellus on käynnissä (`npm run dev`):
+
+```bash
+cd playwright
+npm install
+npx playwright install chromium
+npx playwright test
 ```
+
+Demon CI-putki (`.github/workflows/ci.yaml`) rakentaa sovelluksen, käynnistää sen ja ajaa testit main-haaran päivittyessä.
+
+## Keskeneräistä ja rajoituksia
+
+Kyseessä on minidemo, joten laajennettavaa olisi paljon. Lähtisin seuraavaksi laajentamaan toimintaa seuraavion asioiden osalta:
+
+- **Kiinteä viikko.** Testidata kattaa vain kolme päivää (30.11.–2.12.2026), ja viikkotunnit lasketaan koko datasta. Oikeassa käytössä tunnit pitäisi laskea viikoittain.
+- **Siirretyn vuoron tekijä.** Kun vuoro siirretään toiselle päivälle, demo ei tarkista, kuka sen tekee uutena päivänä. Siirretty vuoro jää lisäksi listassa alkuperäiselle paikalleen, kunnes lista lajitellaan päivän mukaan.
+- **Asiakkaalle ilmoittaminen** on pelkkä merkintä. Viestiä ei lähetetä.
