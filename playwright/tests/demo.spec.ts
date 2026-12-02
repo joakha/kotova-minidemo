@@ -117,6 +117,19 @@ test.describe('Tuuraaja löytyy', () => {
 
     await expect(findCandidate(dialog, 'Jussi Demonen')).toContainText('Viikkotunteja jäljellä 3 h')
   })
+
+  test('tuuraus kirjautuu tuurauslokiin', async ({ page }) => {
+    await openTab(page, 'Tuurausloki')
+    await expect(page.getByText('Ei tuurauksia vielä.')).toBeVisible()
+
+    await coverShift(page, MON, DAY_SHIFT, 'Jussi Demonen')
+    await openTab(page, 'Tuurausloki')
+
+    const logEntry = page.getByRole('listitem').filter({ hasText: DAY_SHIFT })
+    await expect(logEntry).toContainText(MON)
+    await expect(logEntry).toContainText('Aino Esimerkki → Jussi Demonen')
+    await expect(page.getByText('Ei tuurauksia vielä.')).toHaveCount(0)
+  })
 })
 
 test.describe('Poikkeus: sopivaa tuuraajaa ei löydy', () => {

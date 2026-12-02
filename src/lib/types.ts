@@ -34,8 +34,15 @@ export interface Shift {
   substituteId?: string
 }
 
+export interface SubstitutionLogEntry {
+  shiftId: string
+  substituteId: string
+  loggedAt: string
+}
+
 export interface DemoData {
   employees: Employee[]
   sites: Site[]
   shifts: Shift[]
+  substitutionLog: SubstitutionLogEntry[]
 }

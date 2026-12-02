@@ -17,7 +17,7 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker'
 import dayjs, { type Dayjs } from 'dayjs'
 import { formatDate } from '../lib/format'
 import { getCandidates } from '../lib/substitutes'
-import type { DemoData, Shift } from '../lib/types'
+import type { DemoData, Shift, SubstitutionLogEntry } from '../lib/types'
 
 type SubstituteDialogProps = {
   shift: Shift
@@ -50,7 +50,23 @@ const SubstituteDialog = ({ shift, data, saveData, onClose }: SubstituteDialogPr
   }
 
   const assignSubstitute = (substituteId: string) => {
-    saveShift({ ...shift, status: 'covered', substituteId: substituteId })
+    const coveredShift: Shift = { ...shift, status: 'covered', substituteId: substituteId }
+
+    const updatedShifts = data.shifts.map((otherShift) => {
+      if (otherShift.id === coveredShift.id) {
+        return coveredShift
+      }
+      return otherShift
+    })
+
+    const logEntry: SubstitutionLogEntry = {
+      shiftId: shift.id,
+      substituteId: substituteId,
+      loggedAt: dayjs().toISOString(),
+    }
+
+    saveData({ ...data, shifts: updatedShifts, substitutionLog: [...data.substitutionLog, logEntry] })
+    onClose()
   }
 
   const postponeShift = () => {
